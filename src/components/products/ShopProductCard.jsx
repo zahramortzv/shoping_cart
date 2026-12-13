@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
+import { useCart } from "../../context/CartContext";
 
 function ShopProductCard({ product }) {
+    const { dispatch } = useCart();
+
+    const clickHandler = () => {
+        dispatch({
+            type: "ADD_TO_CART",
+            payload: product,
+        });
+    };
     return (
         <article className="group min-w-0">
             {/* Product Image */}
@@ -35,6 +44,7 @@ function ShopProductCard({ product }) {
             {/* Cart Actions */}
             <div className="mt-3">
                 <button
+                    onClick={clickHandler}
                     type="button"
                     className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#292326] px-3 py-3 text-sm font-medium text-white transition hover:bg-[#B77D8B]"
                 >

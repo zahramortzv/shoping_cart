@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import SearchBar from "./SearchBar";
+import { useCart } from "../../context/CartContext";
 
 function Header() {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const { state } = useCart();
+
+    const totalItems = state.cart.reduce(
+        (total, product) => total + product.quantity,
+        0,
+    );
 
     return (
         <header className="sticky top-0 z-50 border-b border-[#EDE5E6] bg-white/95 backdrop-blur">
@@ -68,11 +75,13 @@ function Header() {
                             <path d="m21 21-4.35-4.35" />
                         </svg>
                     </button>
+
                     <Link
                         to="/cart"
-                        aria-label="Shopping cart"
-                        className="text-[#292326] transition hover:text-[#B77D8B]"
+                        aria-label={`Shopping cart with ${totalItems} items`}
+                        className="relative flex items-center justify-center"
                     >
+                        {/* Cart Icon */}
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="22"
@@ -80,13 +89,20 @@ function Header() {
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="1.7"
+                            strokeWidth="1.5"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                         >
                             <path d="M6 7h12l1 14H5L6 7Z" />
                             <path d="M9 7a3 3 0 0 1 6 0" />
                         </svg>
+
+                        {/* Cart Counter */}
+                        {totalItems > 0 && (
+                            <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B77D8B] px-1 text-[10px] font-medium text-white">
+                                {totalItems}
+                            </span>
+                        )}
                     </Link>
                 </div>
             </div>

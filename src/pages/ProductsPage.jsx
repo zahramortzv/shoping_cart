@@ -6,7 +6,6 @@ import ShopProductCard from "../components/products/ShopProductCard";
 function ProductsPage() {
     const products = useProducts();
     const loading = useLoading();
-
     const [searchParams] = useSearchParams();
 
     const searchQuery = searchParams.get("search")?.trim().toLowerCase() || "";
@@ -26,6 +25,7 @@ function ProductsPage() {
 
         return matchesSearch && matchesCategory;
     });
+
 
     if (loading) {
         return <Loader />;
@@ -73,7 +73,10 @@ function ProductsPage() {
             {filteredProducts.length > 0 ? (
                 <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 xl:grid-cols-5">
                     {filteredProducts.map((product) => (
-                        <ShopProductCard key={product.id} product={product} />
+                        <ShopProductCard
+                            key={product.id}
+                            product={product}
+                        />
                     ))}
                 </div>
             ) : (

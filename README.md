@@ -110,18 +110,10 @@ The visual identity focuses on:
 - Minimalist product presentation
 - A consistent and intuitive user experience
 
-## 📌 Future Improvements
-
-- Wishlist functionality
-- User authentication
-- Payment gateway integration
-- Improved product filtering and sorting
-- Backend integration
-
 ## 👩‍💻 Author
 
-**Your Name**
+**Zahra Mortazavi**
 
 Frontend Developer
 
-[GitHub](YOUR_GITHUB_PROFILE_URL) · [LinkedIn](YOUR_LINKEDIN_PROFILE_URL)
+[LinkedIn](https://www.linkedin.com/zahramortzv)

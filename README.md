@@ -75,13 +75,13 @@ Follow these steps to run the project locally.
 **1. Clone the repository**
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/zahramortzv/shoping_cart
 ```
 
 **2. Navigate to the project directory**
 
 ```bash
-cd YOUR_PROJECT_FOLDER
+cd shoping_cart
 ```
 
 **3. Install dependencies**
